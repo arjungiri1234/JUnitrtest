@@ -2,6 +2,7 @@ package calculator.panels;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.function.DoubleUnaryOperator;
 import java.util.function.Function;
 
 import calculator.utilities.*;
@@ -60,7 +61,7 @@ public class GraphingPanel extends JPanel {
 
     }
 
-    private void plotCurve(Graphics2D g2, Function<Double, Double> function, double xStart, double xEnd, Color color) {
+    private void plotCurve(Graphics2D g2, DoubleUnaryOperator function, double xStart, double xEnd, Color color) {
         g2.setColor(color); // color
         double scaleX = 0.9 * ((getWidth()) / (xEnd - xStart));
         double scaleY = 0.9 * ((getHeight()) / 2);
@@ -68,7 +69,7 @@ public class GraphingPanel extends JPanel {
 
         // startpoint
         double initX = xStart;
-        double initY = function.apply(initX);
+        double initY = function.applyAsDouble(initX);
 
         int prevX = (int) (scaleX * (initX - xStart) + (getWidth() - scaleX * (xEnd - xStart)) / 2); // Centering the
                                                                                                      // plot
@@ -80,7 +81,7 @@ public class GraphingPanel extends JPanel {
 
         for (double x = xStart; x <= xEnd; x += 0.01) { // Increase resolution as needed default:0.01
             int currentX = (int) (scaleX * (x - xStart) + (getWidth() - scaleX * (xEnd - xStart)) / 2);
-            double yValue = function.apply(x);
+            double yValue = function.applyAsDouble(x);
             int currentY = (int) ((getHeight() / 2) - (scaleY * yValue));
             g2.drawLine(prevX, prevY, currentX, currentY);
             prevX = currentX;
