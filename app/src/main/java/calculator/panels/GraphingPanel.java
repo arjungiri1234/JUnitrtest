@@ -3,7 +3,6 @@ package calculator.panels;
 import javax.swing.*;
 import java.awt.*;
 import java.util.function.DoubleUnaryOperator;
-import java.util.function.Function;
 
 import calculator.utilities.*;
 
